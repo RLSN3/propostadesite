@@ -623,6 +623,14 @@ $$('.rv').forEach(r=>io.observe(r));
   if(near)mk.style.setProperty('--sx',(100-((e.clientX-r.left)/r.width)*100+50).toFixed(1)+'%')})});
  hero.addEventListener('pointerleave',()=>{mk.style.setProperty('--ry','0deg');mk.style.setProperty('--rx','0deg');mk.classList.remove('hot')});
 })();
+/* título da aba quando a cliente sai */
+(()=>{let base=document.title,ti=null,mine=false;
+ const nome=()=>{const n=($('#cliname')?.textContent||'').trim();return n&&n!=='Você'?n.split(/\s+/)[0]:''};
+ const frases=()=>{const n=nome();return [n?`👀 ${n}, volta aqui!`:'👀 Ei, volta aqui!','✨ Sua proposta te espera','🚀 Bora tirar seu site do papel?']};
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(!mine)base=document.title;mine=true;const f=frases();let k=0;document.title=f[0];clearInterval(ti);ti=setInterval(()=>{k=(k+1)%f.length;document.title=f[k]},1600)}
+  else{clearInterval(ti);document.title='🎉 Que bom que voltou!';setTimeout(()=>{document.title=base;mine=false},1800)}});
+})();
 /* cursor */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!calm){
  document.documentElement.classList.add('cur');const r=$('#cr'),d=$('#cd');let x=-200,y=-200,cx=-200,cy=-200;
